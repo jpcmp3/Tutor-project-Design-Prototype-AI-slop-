@@ -54,16 +54,28 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               )}
             </div>
             <div className="flex items-center gap-3">
-              {!isTeacher && (
+              {!isTeacher ? (
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/5 border border-primary/10">
                   <Ticket className="h-3.5 w-3.5 text-primary" />
                   <span className="text-xs font-medium text-muted-foreground">
                     Remaining Classes:
                   </span>
                   <span
-                    className={`text-sm font-heading ${classBalance <= 2 ? "text-destructive" : "text-foreground"}`}
+                    className={`text-sm font-heading ${
+                      classBalance <= 2 ? "text-destructive" : "text-foreground"
+                    }`}
                   >
                     {classBalance}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/5 border border-primary/10">
+                  <Ticket className="h-3.5 w-3.5 text-primary" />
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Classes today:
+                  </span>
+                  <span className="text-sm font-heading text-foreground">
+                    5
                   </span>
                 </div>
               )}
