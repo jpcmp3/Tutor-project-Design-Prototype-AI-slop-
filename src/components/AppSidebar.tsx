@@ -125,16 +125,18 @@ export function AppSidebar() {
               </NavLink>
             </SidebarMenuButton>
           </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild>
+              <button
+                onClick={logout}
+                className="flex items-center w-full text-sidebar-foreground/60 hover:text-sidebar-foreground hover:bg-sidebar-accent/50"
+              >
+                <LogOut className="h-4 w-4 mr-2" />
+                {!collapsed && <span>Log out</span>}
+              </button>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         </SidebarMenu>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={logout}
-          className="w-full justify-start text-sidebar-foreground/60 hover:text-sidebar-foreground"
-        >
-          <LogOut className="h-4 w-4 mr-2" />
-          {!collapsed && "Log out"}
-        </Button>
       </SidebarFooter>
     </Sidebar>
   );
