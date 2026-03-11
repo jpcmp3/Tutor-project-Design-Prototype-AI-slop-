@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import ReactCountryFlag from "react-country-flag";
 import {
   BookOpen,
   Calendar,
@@ -139,6 +140,10 @@ const faqs = [
     q: "Do you offer trial lessons?",
     a: "Yes, your first 30-minute lesson is available at a discounted rate.",
   },
+  {
+    q: "I have a different question. How can I contact you?",
+    a: "You can contact me at support@tutor.com.",
+  },
 ];
 
 type PricingToggle = "single" | "package" | "custom";
@@ -182,6 +187,13 @@ const LanguageSelector = () => (
       <DropdownMenuItem>🇬🇧 English</DropdownMenuItem>
       <DropdownMenuItem>🇯🇵 日本語</DropdownMenuItem>
       <DropdownMenuItem>🇧🇬 Български</DropdownMenuItem>
+      <DropdownMenuItem>🇨🇳 中文</DropdownMenuItem>
+      <DropdownMenuItem>🇪🇸 Español</DropdownMenuItem>
+      <DropdownMenuItem>🇵🇹 Português</DropdownMenuItem>
+      <DropdownMenuItem>🇷🇺 Русский</DropdownMenuItem>
+      <DropdownMenuItem>🇫🇷 Français</DropdownMenuItem>
+      <DropdownMenuItem>🇩🇪 German</DropdownMenuItem>
+      <DropdownMenuItem>🇮🇹 Italian</DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
 );
@@ -428,7 +440,7 @@ const Landing = () => {
 
       {/* HERO */}
       <section className="py-20 sm:py-32">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center ">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -436,9 +448,22 @@ const Landing = () => {
           >
             <Badge
               variant="secondary"
-              className="mb-6 text-xs px-4 py-1.5 rounded-full"
+              className="mb-6 text-xs px-4 py-1.5 rounded-full space-x-3"
             >
-              Japanese · English · Bulgarian
+              <span className="inline-flex items-center">
+                <ReactCountryFlag countryCode="JP" svg />
+                <span className="ml-1.5">Japanese</span>
+              </span>
+
+              <span className="inline-flex items-center">
+                <ReactCountryFlag countryCode="US" svg />
+                <span className="ml-1.5">English</span>
+              </span>
+
+              <span className="inline-flex items-center">
+                <ReactCountryFlag countryCode="BG" svg />
+                <span className="ml-1.5">Bulgarian</span>
+              </span>
             </Badge>
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-heading leading-[1.1] mb-6">
               Start Learning <span className="text-primary">Today</span>
